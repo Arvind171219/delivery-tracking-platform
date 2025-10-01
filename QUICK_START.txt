@@ -1,0 +1,40 @@
+╔════════════════════════════════════════════════════════════════╗
+║          DELIVERY TRACKING PLATFORM - QUICK START             ║
+╠════════════════════════════════════════════════════════════════╣
+║                                                                ║
+║  ✅ DOCKER SERVICES RUNNING                                    ║
+║  ✓ PostgreSQL (5432) ✓ Redis (6379) ✓ Kafka (9092)           ║
+║                                                                ║
+║  🚀 START APPLICATION IN INTELLIJ IDEA:                        ║
+║  1. Open project in IntelliJ                                   ║
+║  2. Right-click DeliveryTrackingApplication.java              ║
+║  3. Select "Run"                                               ║
+║                                                                ║
+║  🌐 ACCESS URLS (after app starts):                            ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║  📱 Web UI:                                                    ║
+║     • Homepage:    http://localhost:8080/                      ║
+║     • Login:       http://localhost:8080/login.html           ║
+║     • Tracking:    http://localhost:8080/tracking.html        ║
+║     • Dashboard:   http://localhost:8080/dashboard.html       ║
+║                                                                ║
+║  📚 API Docs:                                                  ║
+║     • Swagger:     http://localhost:8080/swagger-ui/          ║
+║                                                                ║
+║  🔧 Monitoring:                                                ║
+║     • Kafka UI:    http://localhost:8090                       ║
+║     • Redis UI:    http://localhost:8081                       ║
+║                                                                ║
+║  🔑 DEMO ACCOUNTS (click buttons on login page):              ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║  Username: admin          | Password: admin123    | ADMIN     ║
+║  Username: test_driver    | Password: admin123    | DRIVER    ║
+║  Username: test_customer  | Password: admin123    | CUSTOMER  ║
+║                                                                ║
+║  📝 QUICK TEST:                                                ║
+║  1. Go to login page → Click "Admin" button → Login           ║
+║  2. Click "New Delivery" → Fill form → Create                 ║
+║  3. Copy tracking number                                       ║
+║  4. Go to tracking page → Enter tracking number → Track       ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝

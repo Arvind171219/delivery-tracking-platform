@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Tracking Platform - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-truck"></i>
+                <span>Delivery Tracker</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="/index.html">Home</a>
+                <a href="/tracking.html">Track</a>
+                <a href="#" id="dashboardLink" style="display: none;">Dashboard</a>
+                <a href="#" id="loginBtn">Login</a>
+                <a href="#" id="logoutBtn" style="display: none;">Logout</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Real-Time Delivery Tracking</h1>
+                <p>Track your deliveries in real-time with our advanced logistics platform</p>
+
+                <div class="tracking-form">
+                    <input type="text" id="trackingInput" placeholder="Enter tracking number (e.g., DLV-20250115-A3K9M2)">
+                    <button onclick="quickTrack()"><i class="fas fa-search"></i> Track Now</button>
+                </div>
+
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-location-dot"></i>
+                        <h3>Real-Time GPS</h3>
+                        <p>Live location updates every 30 seconds</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bell"></i>
+                        <h3>Instant Alerts</h3>
+                        <p>Get notified on every status change</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <h3>ETA Tracking</h3>
+                        <p>Accurate delivery time estimates</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stat-card">
+                <i class="fas fa-box"></i>
+                <h2 id="totalDeliveries">0</h2>
+                <p>Total Deliveries</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-tie"></i>
+                <h2 id="activeDrivers">0</h2>
+                <p>Active Drivers</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-truck-fast"></i>
+                <h2 id="inTransit">0</h2>
+                <p>In Transit</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <h2 id="delivered">0</h2>
+                <p>Delivered Today</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Create Delivery</h3>
+                    <p>Enter pickup and delivery details</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-user-check"></i>
+                    <h3>Auto Assignment</h3>
+                    <p>System assigns nearest available driver</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Track your delivery live on map</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-thumbs-up"></i>
+                    <h3>Delivered</h3>
+                    <p>Package delivered safely</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Delivery Tracking Platform. Built with Spring Boot & Kafka</p>
+            <div class="footer-links">
+                <a href="/swagger-ui.html" target="_blank">API Docs</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script>
+        function quickTrack() {
+            const trackingNumber = document.getElementById('trackingInput').value.trim();
+            if (trackingNumber) {
+                window.location.href = `/tracking.html?number=${trackingNumber}`;
+            } else {
+                alert('Please enter a tracking number');
+            }
+        }
+
+        // Load stats on page load
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Simulate stats - in production, fetch from API
+                document.getElementById('totalDeliveries').textContent = '1,234';
+                document.getElementById('activeDrivers').textContent = '45';
+                document.getElementById('inTransit').textContent = '67';
+                document.getElementById('delivered').textContent = '89';
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        });
+
+        // Hamburger menu toggle
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
